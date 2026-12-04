@@ -1,0 +1,31 @@
+---
+import Button from './Button.astro';
+interface Props {
+  title?: string;
+  accent?: string;
+  text?: string;
+  href?: string;
+  label?: string;
+  facial?: string;
+  tone?: string;
+}
+const {
+  title = 'Ready when',
+  accent = 'you are.',
+  text = 'Send a request and Princess replies personally to confirm a time. Not sure which facial? Ask for advice first.',
+  href = '/book/',
+  label = 'Book a facial',
+  facial,
+  tone = 'plum',
+} = Astro.props;
+---
+<section class="sec cta" data-tone-section={tone}>
+  <div class="wrap cta__in">
+    <h2 class="h2" data-split>{title} <span class="ac">{accent}</span></h2>
+    <p class="lede muted clr">{text}</p>
+    <div class="cta__act clr" style="--d:0.1s">
+      <Button href={href} size="lg" magnet data-facial={facial}>{label}</Button>
+      <a class="link" href="/skin-persona/">Find your skin persona</a>
+    </div>
+  </div>
+</section>

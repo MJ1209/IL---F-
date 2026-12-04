@@ -1,0 +1,42 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Pic from './Pic.astro';
+
+interface Props {
+  notes: CollectionEntry<'journal'>[];
+  headingTag?: 'h1' | 'h2';
+  tone?: string;
+}
+const { notes, headingTag: H = 'h2', tone = 'sand' } = Astro.props;
+const items = await Promise.all(notes.map(async (n) => ({ n, Content: (await render(n)).Content })));
+---
+<section class="sec notes" data-tone-section={tone} data-notes>
+  <div class="wrap">
+    <div class="notes__head">
+      <H class="h2" data-split>Skin notes <span class="ac">from the studio.</span></H>
+      <p class="lede clr muted">Short, honest answers to the questions that come up in the room.</p>
+    </div>
+    <div class="notes__grid">
+      <div class="notes__imgs clr-img">
+        {notes.map((n, i) => (
+          <div class:list={['frame notes__img', { on: i === 0 }]} data-i={i}>
+            <Pic src={n.data.image} alt={n.data.imageAlt} sizes="(max-width: 880px) 90vw, 38vw" widths={[500, 800, 1200]} position={n.data.imagePosition} />
+          </div>
+        ))}
+      </div>
+      <div class="notes__list">
+        {items.map(({ n, Content }, i) => (
+          <div class:list={['note2', { open: i === 0 }]} data-i={i}>
+            <h3 class="sr">{n.data.title}</h3>
+            <button type="button" class="note2__btn" aria-expanded={i === 0 ? 'true' : 'false'}>
+              <span class="note2__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="note2__t">{n.data.title}</span>
+              <span class="tx__plus" aria-hidden="true"></span>
+            </button>
+            <div class="note2__panel"><div><Content /><p><a class="link" href={`/journal/${n.id}/`}>Read the note</a></p></div></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

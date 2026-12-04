@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Pic from './Pic.astro';
+
+interface Props {
+  facials: CollectionEntry<'facials'>[];
+  tone?: string;
+}
+const { facials, tone = 'rose' } = Astro.props;
+const pairs = facials.filter((f) => f.data.result);
+const single = pairs.length === 1;
+---
+{pairs.length > 0 && (
+  <section class="sec results" id="results" data-tone-section={tone} data-results>
+    <div class="wrap results__grid">
+      <div class="results__text">
+        <h2 class="h2" data-split>See the <span class="ac">difference.</span></h2>
+        <p class="lede clr muted">Drag the handle to compare. Sample photography for the preview: her own client results go here.</p>
+        {!single && (
+          <div class="results__tabs clr" role="tablist" aria-label="Choose a treatment">
+            {pairs.map((f, i) => (
+              <button type="button" role="tab" class:list={['results__tab', { on: i === 0 }]} data-pair={f.id} aria-selected={i === 0 ? 'true' : 'false'}>
+                <span class="results__num">{String(i + 1).padStart(2, '0')}</span>
+                <span><b>{f.data.name}</b><small>{f.data.result!.caption}</small></span>
+              </button>
+            ))}
+          </div>
+        )}
+        {single && <p class="clr"><b>{pairs[0].data.name}.</b> {pairs[0].data.result!.caption}</p>}
+      </div>
+      <div class="results__stage clr-img">
+        {pairs.map((f, i) => (
+          <div class:list={['cmp', { on: i === 0 }]} data-pair={f.id} style="--pos:50%">
+            <div class="frame cmp__box">
+              <div class="cmp__layer cmp__after">
+                <Pic src={f.data.result!.after} alt={f.data.result!.alt} sizes="(max-width: 880px) 92vw, 40vw" widths={[500, 800, 1200]} />
+              </div>
+              <div class="cmp__layer cmp__before">
+                <Pic src={f.data.result!.before} alt="" sizes="(max-width: 880px) 92vw, 40vw" widths={[500, 800, 1200]} />
+              </div>
+              <span class="cmp__tag cmp__tag--b">Before</span>
+              <span class="cmp__tag cmp__tag--a">After</span>
+              <span class="cmp__line" aria-hidden="true"><i></i></span>
+              <input class="cmp__range" type="range" min="0" max="100" value="50" aria-label={`Compare before and after, ${f.data.name}`} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/manrope/wght.css';
+import '../styles/global.css';
+import '../styles/pages.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Arrow from '../components/Arrow.astro';
+import { site } from '../data/site';
+import defaultShare from '../assets/images/treatment-room.webp';
+import logoCream from '../assets/brand/logo-cream.png';
+
+type Tone = 'plum' | 'cream' | 'sand' | 'rose';
+interface Props {
+  /** Page title. The site name is added after it. Leave out on the home page. */
+  title?: string;
+  description?: string;
+  /** Colour of the first section, so the header starts in the right colours. */
+  tone?: Tone;
+  /** Show the logo intro. Only the home page uses it, once per visit. */
+  preloader?: boolean;
+  image?: ImageMetadata;
+  /** Extra structured data for search engines. */
+  schema?: Record<string, unknown>;
+}
+
+const { title, description = site.description, tone = 'plum', preloader = false, image = defaultShare, schema } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Restorative facials in ${site.area}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const share = Astro.site ? new URL((await getImage({ src: image, width: 1200, format: 'jpg' })).src, Astro.site).href : undefined;
+const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === 'true';
+const themeColor = { plum: '#2d2230', cream: '#f4ede3', sand: '#e2d5c5', rose: '#e9d6d5' }[tone];
+---
+<!doctype html>
+<html lang="en-GB" data-tone={tone} class={preloader ? 'preloading' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={themeColor} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!allowIndexing && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    {Astro.site && <link rel="sitemap" href="/sitemap-index.xml" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {share && <meta property="og:image" content={share} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline>
+      // Content stays visible without JavaScript. These classes only switch the entrance states on.
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        // The logo intro plays once per visit, not on every page.
+        if (sessionStorage.getItem('ileife:intro')) root.classList.remove('preloading');
+        else if (root.classList.contains('preloading')) sessionStorage.setItem('ileife:intro', '1');
+      } catch (e) {}
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.remove('preloading');
+      // If the main script never starts, do not leave the page hidden.
+      window.setTimeout(function () {
+        if (!window.__ileife) {
+          root.classList.remove('js', 'preloading');
+          var p = document.querySelector('[data-preloader]');
+          if (p) p.style.display = 'none';
+        }
+      }, 7000);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {preloader && (
+      <div class="preloader" data-preloader aria-hidden="true">
+        <div class="preloader__in">
+          <img src={logoCream.src} width={logoCream.width} height={logoCream.height} alt="" />
+          <p>The house of love for your skin</p>
+        </div>
+      </div>
+    )}
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <button class="totop" type="button" data-totop aria-label="Back to top">
+      <svg class="totop__ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="totop__track" cx="24" cy="24" r="22"></circle><circle class="totop__bar" cx="24" cy="24" r="22" data-bar></circle></svg>
+      <span class="totop__arrow"><Arrow dir="up" /></span>
+    </button>
+    <div class="glow" data-glow aria-hidden="true"></div>
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

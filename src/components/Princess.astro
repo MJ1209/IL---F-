@@ -1,0 +1,36 @@
+---
+import Pic from './Pic.astro';
+import photo from '../assets/images/princess.webp';
+import { focusAreas } from '../data/house';
+import { site } from '../data/site';
+interface Props { headingTag?: 'h1' | 'h2'; tone?: string }
+const { headingTag: H = 'h2', tone = 'sand' } = Astro.props;
+---
+<section class="sec pr" id="princess" data-tone-section={tone}>
+  <div class="wrap">
+    <div class="pr__grid">
+      <div class="frame frame--arch pr__photo clr-img">
+        <Pic src={photo} alt={`${site.founder}, founder of ${site.name}`} sizes="(max-width: 880px) 90vw, 44vw" widths={[600, 900, 960]} position="50% 20%" eager={H === 'h1'} />
+      </div>
+      <div class="pr__text">
+        <H class="h2" data-split>Meet <span class="ac">{site.founder}.</span></H>
+        <p class="pr__role clr">Founder and aesthetician</p>
+        <div class="pr__body clr" style="--d:0.08s">
+          <p>A trained aesthetician with over five years of industry experience, currently advancing through Level 4 to 5 qualifications. Her practice is centred on corrective skincare, barrier repair, sensitivity management and restoring skin confidence.</p>
+          <p>She guides clients toward long-term skin health through considered, gentle treatments, clear education, and a calm, faith-aligned environment.</p>
+        </div>
+        <p class="pr__mission clr" style="--d:0.1s">{site.name} is more than a facial space. It was created as a place to experience the love of God through specialised treatments that help you appreciate the beauty of your skin.</p>
+        <p class="pr__quote clr" style="--d:0.12s">Without Christ there’s no {site.name}.</p>
+        <div class="pr__facts clr" style="--d:0.16s">
+          <div><b>5+</b><span>years in the industry</span></div>
+          <div><b>L4 to 5</b><span>qualifications in progress</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="focus">
+      {focusAreas.map((f, i) => (
+        <div class="clr" style={`--d:${(i * 0.1).toFixed(1)}s`}><h3 class="h3">{f.title}</h3><p>{f.text}</p></div>
+      ))}
+    </div>
+  </div>
+</section>

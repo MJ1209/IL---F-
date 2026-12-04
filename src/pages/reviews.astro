@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getFacials, getReviews } from '../data/content';
+import { formatDate } from '../data/site';
+
+const reviews = await getReviews();
+const facials = await getFacials();
+const facialName = (id?: string) => facials.find((f) => f.id === id)?.data.name;
+---
+<Base title="Reviews" description="What clients say about their facials at ILÉ IFÉ, in their own words." tone="rose">
+  <PageHeader eyebrow="Reviews" title="Kind words," accent="in their own words." tone="rose">
+    <div class="score"><b>5.0</b><span class="muted">from {reviews.length} reviews</span></div>
+  </PageHeader>
+  <section class="sec sec--top0" data-tone-section="rose">
+    <div class="wrap rv-grid">
+      {reviews.map((r, i) => (
+        <figure class="rv-card clr" style={`--d:${((i % 3) * 0.08).toFixed(2)}s`}>
+          <blockquote><p>{r.data.text}</p></blockquote>
+          <figcaption>
+            <b>{r.data.name}</b>
+            <span class="muted">{formatDate(r.data.date)}</span>
+            {r.data.facial && <a href={`/facials/${r.data.facial}/`}>{facialName(r.data.facial)}</a>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

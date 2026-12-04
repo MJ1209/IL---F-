@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notes from '../../components/Notes.astro';
+import Pic from '../../components/Pic.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getNotes } from '../../data/content';
+
+const notes = await getNotes();
+---
+<Base title="Skin notes" description="Short, honest answers to the questions that come up in the treatment room." tone="sand">
+  <Notes notes={notes} headingTag="h1" />
+  <section class="sec" data-tone-section="cream">
+    <div class="wrap">
+      <div class="cards__head"><h2 class="h2" data-split>All <span class="ac">notes.</span></h2></div>
+      <div class="cards">
+        {notes.map((n, i) => (
+          <article class="card clr" style={`--d:${(i * 0.08).toFixed(2)}s`}>
+            <div class="frame card__img"><Pic src={n.data.image} alt={n.data.imageAlt} sizes="(max-width: 600px) 92vw, (max-width: 880px) 46vw, 30vw" widths={[500, 800]} position={n.data.imagePosition} /></div>
+            <h3><a href={`/journal/${n.id}/`}>{n.data.title}</a></h3>
+            <p>{n.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

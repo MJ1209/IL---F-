@@ -1,0 +1,85 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Button from '../../components/Button.astro';
+import Results from '../../components/Results.astro';
+import Reviews from '../../components/Reviews.astro';
+import FacialCards from '../../components/FacialCards.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getFacials, getReviews } from '../../data/content';
+import { formatPrice, site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const facials = await getFacials();
+  return facials.map((facial) => ({ params: { id: facial.id }, props: { facial, facials } }));
+}
+
+const { facial, facials } = Astro.props;
+const { data } = facial;
+const { Content } = await render(facial);
+const reviews = (await getReviews()).filter((r) => r.data.facial === facial.id);
+const others = facials.filter((f) => f.id !== facial.id);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: data.name,
+  description: data.summary,
+  provider: { '@type': 'BeautySalon', name: site.name },
+  areaServed: site.location,
+  offers: { '@type': 'Offer', price: data.price, priceCurrency: 'GBP' },
+};
+---
+<Base title={data.name} description={`${data.summary} ${formatPrice(data.price)}, in ${site.area}.`} tone="cream" image={data.image} schema={schema}>
+  <PageHeader
+    title={data.name}
+    lede={data.summary}
+    image={data.image}
+    imageAlt={data.imageAlt}
+    imagePosition={data.imagePosition}
+    crumbs={[{ href: '/facials/', label: 'Facials' }]}
+  >
+    <dl class="meta">
+      <div><dt>Price</dt><dd>{formatPrice(data.price)}</dd></div>
+      <div><dt>Best for</dt><dd>{data.for}</dd></div>
+    </dl>
+    <div class="actions">
+      <Button href={`/book/?facial=${facial.id}`} size="lg" magnet>Request {data.name}</Button>
+      <a class="link" href={site.bookingUrl} rel="noopener">Book online</a>
+    </div>
+  </PageHeader>
+
+  <section class="sec" data-tone-section="sand">
+    <div class="wrap inc__grid">
+      <div class="inc__side">
+        <h2 class="h2" data-split>What it <span class="ac">includes.</span></h2>
+        <div class="inc__body clr"><Content /></div>
+        <div class="persona-note clr" style="--d:0.1s">
+          <span class="muted small">Skin persona</span>
+          <b>{data.persona.name}</b>
+          <p>{data.persona.line}</p>
+        </div>
+      </div>
+      <ol class="inc__list">
+        {data.includes.map((step, i) => (
+          <li class="clr" style={`--d:${(i * 0.06).toFixed(2)}s`}><span>{String(i + 1).padStart(2, '0')}</span>{step}</li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Results facials={[facial]} />
+  {reviews.length > 0 && <Reviews reviews={reviews} more tone="cream" />}
+
+  <section class="sec" data-tone-section="cream">
+    <div class="wrap">
+      <div class="cards__head">
+        <h2 class="h2" data-split>Other <span class="ac">facials.</span></h2>
+        <a class="link clr" href="/facials/">Compare all facials</a>
+      </div>
+      <FacialCards facials={others} />
+    </div>
+  </section>
+
+  <CtaBand title="Book the" accent={`${data.name}.`} href={`/book/?facial=${facial.id}`} label={`Request ${data.name}`} />
+</Base>

@@ -1,0 +1,26 @@
+---
+import Pic from './Pic.astro';
+import photo from '../assets/images/rest-pink-wall.webp';
+import { houseRules } from '../data/house';
+interface Props { tone?: string }
+const { tone = 'sand' } = Astro.props;
+---
+<section class="sec rules" id="rules" data-tone-section={tone}>
+  <div class="wrap rules__grid">
+    <div class="rules__side">
+      <h2 class="h2" data-split>The house <span class="ac">rules.</span></h2>
+      <p class="lede clr">How every appointment is run, whatever the facial.</p>
+      <div class="frame frame--arch rules__photo clr-img">
+        <Pic src={photo} alt="A woman resting her hands on her head, eyes closed, against a soft pink wall" sizes="(max-width: 880px) 90vw, 28rem" widths={[600, 900, 1200]} position="50% 30%" />
+      </div>
+    </div>
+    <ol class="rules__list" style="list-style:none;margin:0;padding:0">
+      {houseRules.map((r, i) => (
+        <li class="rule clr" style={`--d:${i * 0.08}s`}>
+          <span class="rule__n">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3 class="h3">{r.title}</h3><p>{r.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

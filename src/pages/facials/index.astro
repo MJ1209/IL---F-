@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import FacialList from '../../components/FacialList.astro';
+import Results from '../../components/Results.astro';
+import HouseRules from '../../components/HouseRules.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getFacials } from '../../data/content';
+import { formatPrice } from '../../data/site';
+
+const facials = await getFacials();
+const priceFrom = Math.min(...facials.map((f) => f.data.price));
+---
+<Base title="Facials" description={`Four restorative facials from ${formatPrice(priceFrom)}: Collagen Cocktail, Glow, Clarity and Balance. Each one tailored to what your skin needs on the day.`} tone="cream">
+  <PageHeader
+    eyebrow="Facials"
+    title="Four facials,"
+    accent="one standard of care."
+    lede={`Every facial starts with a conversation and is adapted as your skin responds. All facials are ${formatPrice(priceFrom)}.`}
+  >
+    <div class="actions"><a class="link" href="/skin-persona/">Not sure? Find your skin persona</a></div>
+  </PageHeader>
+  <FacialList facials={facials} title="Choose" accent="your facial." tone="cream" />
+  <Results facials={facials} />
+  <HouseRules />
+  <CtaBand />
+</Base>

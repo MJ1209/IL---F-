@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" description={`How to book or get in touch with ${site.name} in ${site.location}.`} tone="cream">
+  <PageHeader eyebrow="Contact" title="Come and" accent="visit." lede={`The studio is in ${site.location}.`} />
+  <section class="sec sec--top0" data-tone-section="cream">
+    <div class="wrap contact__grid">
+      <div class="clr">
+        <h2>Request a time</h2>
+        <p>Fill in the request form and Princess replies personally to confirm.</p>
+        <a class="link" href="/book/">Request an appointment</a>
+      </div>
+      <div class="clr" style="--d:0.08s">
+        <h2>Book online</h2>
+        <p>See availability and book straight away, including the booking terms and consultation form.</p>
+        <a class="link" href={site.bookingUrl} rel="noopener">Open online booking</a>
+      </div>
+      <div class="clr" style="--d:0.16s">
+        <h2>Message</h2>
+        <p>Questions about your skin or a treatment? Send a message on Instagram.</p>
+        <a class="link" href={site.instagram} rel="noopener">{site.instagramHandle}</a>
+      </div>
+    </div>
+  </section>
+</Base>

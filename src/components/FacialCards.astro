@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Pic from './Pic.astro';
+import { formatPrice } from '../data/site';
+interface Props { facials: CollectionEntry<'facials'>[] }
+const { facials } = Astro.props;
+---
+<div class="cards" style={`--cols:${Math.min(facials.length, 4)}`}>
+  {facials.map((f, i) => (
+    <article class="card clr" style={`--d:${(i * 0.08).toFixed(2)}s`}>
+      <div class="frame card__img">
+        <Pic src={f.data.image} alt={f.data.imageAlt} sizes="(max-width: 600px) 92vw, (max-width: 880px) 46vw, 24vw" widths={[480, 800]} position={f.data.imagePosition} />
+      </div>
+      <div class="card__top">
+        <h3><a href={`/facials/${f.id}/`}>{f.data.name}</a></h3>
+        <span class="card__price">{formatPrice(f.data.price)}</span>
+      </div>
+      <p>{f.data.for}</p>
+    </article>
+  ))}
+</div>

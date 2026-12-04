@@ -1,0 +1,17 @@
+---
+import Arrow from './Arrow.astro';
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  size?: 'lg';
+  class?: string;
+  magnet?: boolean;
+  [key: `data-${string}`]: string | boolean | undefined;
+}
+const { href, type = 'button', size, class: cls, magnet = false, ...rest } = Astro.props;
+const className = ['btn', size === 'lg' && 'btn--lg', cls].filter(Boolean).join(' ');
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={className} href={href} type={href ? undefined : type} data-magnet={magnet || undefined} {...rest}>
+  <span class="lbl"><slot /></span><span class="arr" aria-hidden="true"><Arrow /></span>
+</Tag>
