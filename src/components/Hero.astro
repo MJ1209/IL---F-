@@ -1,0 +1,30 @@
+---
+import Pic from './Pic.astro';
+import Button from './Button.astro';
+import Arrow from './Arrow.astro';
+import hero from '../assets/images/hero-shoulder-glow.webp';
+import { site, formatPrice } from '../data/site';
+interface Props { priceFrom: number }
+const { priceFrom } = Astro.props;
+---
+<section class="hero" id="top" data-tone-section="plum">
+  <div class="hero__img">
+    <Pic src={hero} alt="A woman looking over her shoulder, her skin glowing against a warm brown backdrop" sizes="(max-width: 880px) 100vw, 58vw" widths={[800, 1200, 1700, 2400]} position="50% 16%" eager />
+  </div>
+  <div class="hero__in">
+    <div class="hero__main">
+      <h1 class="display" data-split>Restorative skin care,<br /><span class="ac">delivered</span> with intention.</h1>
+      <div class="hero__sub clr" style="--d:0.1s">
+        <p>A calm, intimate space for facials in {site.area}.</p>
+        <div class="hero__act">
+          <Button href="/book/" size="lg" magnet>Book a facial</Button>
+          <a class="link" href="/skin-persona/">Find your skin persona</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__bar clr" style="--d:0.25s">
+      <span>Facials from {formatPrice(priceFrom)} · {site.area}</span>
+      <a class="scroll" href="#intro"><span>Scroll down to continue</span><Arrow dir="down" /></a>
+    </div>
+  </div>
+</section>

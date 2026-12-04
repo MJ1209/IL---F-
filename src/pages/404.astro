@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Button from '../components/Button.astro';
+---
+<Base title="Page not found" tone="plum">
+  <PageHeader eyebrow="404" title="This page has" accent="moved on." lede="It may have been renamed when the site was rebuilt. These are good places to start." tone="plum">
+    <div class="actions">
+      <Button href="/" size="lg">Home</Button>
+      <a class="link" href="/facials/">Facials</a>
+      <a class="link" href="/book/">Book a facial</a>
+    </div>
+  </PageHeader>
+</Base>

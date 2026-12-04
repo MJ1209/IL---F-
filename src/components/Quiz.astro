@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+import { questions } from '../data/quiz';
+import { formatPrice } from '../data/site';
+
+interface Props {
+  facials: CollectionEntry<'facials'>[];
+  /** Use h1 when the quiz is the page's main content. */
+  headingTag?: 'h1' | 'h2';
+}
+const { facials, headingTag: H = 'h2' } = Astro.props;
+const data = {
+  questions,
+  personas: Object.fromEntries(facials.map((f) => [f.id, f.data.persona])),
+  treatments: facials.map((f) => ({ id: f.id, name: f.data.name, price: formatPrice(f.data.price), for: f.data.for })),
+};
+---
+<section class="sec quiz" id="persona" data-tone-section="plum">
+  <div class="wrap">
+    <div class="quiz__in" data-quiz data-quiz-data={JSON.stringify(data)}>
+      <H class="h2" data-split>Find your <span class="ac">skin persona.</span></H>
+      <div class="quiz__stage" data-stage aria-live="polite">
+        <p class="lede muted" data-intro style="max-width:36rem">Four quick questions to point you to the right facial. A starting point, not a diagnosis. Princess confirms everything at your consultation.</p>
+        <Button type="button" size="lg" magnet data-start>Begin</Button>
+      </div>
+      <div class="quiz__dots" data-dots aria-hidden="true">{questions.map(() => <i></i>)}</div>
+    </div>
+  </div>
+</section>

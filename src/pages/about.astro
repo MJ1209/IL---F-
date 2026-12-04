@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Princess from '../components/Princess.astro';
+import HouseRules from '../components/HouseRules.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import room from '../assets/images/treatment-room.webp';
+---
+<Base title="About" description={`Meet ${site.founder}, founder and aesthetician at ${site.name}, and the house rules every appointment follows.`} tone="cream">
+  <PageHeader
+    eyebrow="About"
+    title="The house"
+    accent="of love."
+    lede={`${site.nameFull} (pronounced ${site.pronunciation}, meaning “${site.meaning}”) is a calm, intimate space for restorative skin care. Rooted in love and guided by peace, each treatment is intentionally designed to support skin health while restoring balance, confidence, and calm.`}
+    image={room}
+    imageAlt="A treatment bed with a rolled towel, a candle and soft light"
+    imagePosition="50% 62%"
+  >
+    <p class="muted" style="max-width:36rem">Care here is unrushed, personal, and thoughtfully delivered, combining targeted techniques with a holistic approach to skin. The aim is simple: to restore your skin and create moments of peace that remain long after you leave.</p>
+  </PageHeader>
+  <Princess />
+  <HouseRules tone="cream" />
+  <CtaBand />
+</Base>

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { nav } from '../data/site';
+import Arrow from './Arrow.astro';
+import logoCream from '../assets/brand/logo-cream.png';
+import logoAubergine from '../assets/brand/logo-aubergine.png';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+<header class="nav">
+  <a class="nav__logo" href="/" aria-label="ILÉ IFÉ home">
+    <Image class="on-dark" src={logoCream} alt="" width={240} loading="eager" />
+    <Image class="on-light" src={logoAubergine} alt="" width={240} loading="eager" />
+  </a>
+  <nav class="nav__links" aria-label="Main" data-nav>
+    <span class="nav__hl" aria-hidden="true"></span>
+    {nav.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
+  </nav>
+  <div class="nav__end">
+    <a class="btn nav__cta" href="/book/" data-magnet aria-current={path === '/book/' ? 'page' : undefined}>
+      <span class="lbl">Book a facial</span><span class="arr" aria-hidden="true"><Arrow /></span>
+    </a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="mnav" data-menu>
+      <span class="sr">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+<div class="mnav" id="mnav" data-mnav hidden>
+  <nav aria-label="Main">
+    <ol>
+      <li><a href="/" aria-current={path === '/' ? 'page' : undefined}><span class="mnav__n">00</span>Home</a></li>
+      {nav.map((l, i) => (
+        <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}><span class="mnav__n">{String(i + 1).padStart(2, '0')}</span>{l.label}</a></li>
+      ))}
+      <li><a href="/reviews/" aria-current={isCurrent('/reviews/') ? 'page' : undefined}><span class="mnav__n">{String(nav.length + 1).padStart(2, '0')}</span>Reviews</a></li>
+    </ol>
+  </nav>
+  <a class="btn btn--lg" href="/book/"><span class="lbl">Book a facial</span><span class="arr" aria-hidden="true"><Arrow /></span></a>
+</div>

@@ -1,0 +1,49 @@
+---
+import Pic from './Pic.astro';
+import { visitSteps } from '../data/house';
+import { img } from '../data/images';
+interface Props { headingTag?: 'h1' | 'h2' }
+const { headingTag: H = 'h2' } = Astro.props;
+const n = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="visit" id="visit" data-tone-section="cream" data-visit style={`--n:${visitSteps.length}`}>
+  <div class="visit__track">
+    <div class="visit__stick">
+      <div class="wrap visit__pin">
+        <div class="visit__left">
+          <H class="h2" data-split>Your first <span class="ac">visit.</span></H>
+          <p class="lede muted clr">What to expect, so there are no surprises.</p>
+          <ol class="visit__nav" aria-label="Steps">
+            {visitSteps.map((s, i) => (
+              <li><button type="button" data-go={i} class:list={{ on: i === 0 }}><span class="visit__num">{n(i)}</span><span>{s.title}</span></button></li>
+            ))}
+          </ol>
+          <div class="visit__bar" aria-hidden="true"><i data-fill></i></div>
+        </div>
+        <div class="visit__right">
+          <div class="visit__imgs">
+            {visitSteps.map((s, i) => (
+              <div class:list={['frame visit__img', { on: i === 0 }]} data-i={i}>
+                <Pic src={img(s.image)} alt={s.alt} sizes="(max-width: 880px) 90vw, 36vw" widths={[500, 800, 1100]} position={s.position} />
+              </div>
+            ))}
+          </div>
+          <div class="visit__texts" aria-live="polite">
+            {visitSteps.map((s, i) => (
+              <div class:list={['visit__text', { on: i === 0 }]} data-i={i}><h3 class="h3">{s.title}</h3><p>{s.text}</p></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Phone and no-JS version: the same steps as a simple list -->
+  <div class="wrap visit__list">
+    <H class="h2">Your first <span class="ac">visit.</span></H>
+    <ol style="list-style:none;margin:0;padding:0">
+      {visitSteps.map((s, i) => (
+        <li class="step"><span class="step__n">{n(i)}</span><div><h3 class="h3">{s.title}</h3><p>{s.text}</p></div></li>
+      ))}
+    </ol>
+  </div>
+</section>

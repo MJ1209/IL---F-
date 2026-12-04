@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+// Plain-English notice describing what this website itself collects.
+// Have it checked before launch, and update it if you add analytics,
+// a newsletter or a different form service.
+---
+<Base title="Privacy" description={`How ${site.name} uses the details you share through this website.`} tone="cream">
+  <PageHeader eyebrow="Privacy" title="Your details," accent="looked after." />
+  <section class="sec sec--top0" data-tone-section="cream">
+    <div class="wrap prose">
+      <p>This notice explains what happens to the information you share through this website. {site.name} ({site.founder}) is responsible for it.</p>
+
+      <h2>What we collect</h2>
+      <p>When you send an appointment request, we receive the details you type into the form: your name, your phone number or email address, the facial and times you are interested in, and anything you add in the note, which may include information about your skin or health.</p>
+      <p>This website does not use advertising or tracking cookies.</p>
+
+      <h2>Why we use it</h2>
+      <p>Only to reply to your request, arrange your appointment and plan a treatment that is safe for your skin. We do not sell or share your details for marketing.</p>
+
+      <h2>Online booking</h2>
+      <p>If you book through the <a href={site.bookingUrl} rel="noopener">online booking site</a>, that service collects your booking and consultation details under its own terms and privacy policy.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Requests that do not lead to an appointment are deleted once they are no longer needed. Client records are kept only as long as needed to care for you and to meet legal and insurance requirements.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask to see, correct or delete the information we hold about you, or object to how it is used. Send a message on <a href={site.instagram} rel="noopener">Instagram</a> or ask at your appointment. If you are unhappy with how your information has been handled, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commissioner’s Office</a>.</p>
+    </div>
+  </section>
+</Base>

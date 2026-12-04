@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import BookingForm from '../components/BookingForm.astro';
+import { getFacials } from '../data/content';
+
+const facials = await getFacials();
+---
+<Base title="Request an appointment" description="Fill in the sentence and Princess replies personally to confirm a time. Or book online." tone="plum">
+  <BookingForm facials={facials} headingTag="h1" />
+</Base>

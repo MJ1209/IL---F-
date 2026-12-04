@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Intro from '../components/Intro.astro';
+import FacialList from '../components/FacialList.astro';
+import Results from '../components/Results.astro';
+import Quiz from '../components/Quiz.astro';
+import Reviews from '../components/Reviews.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getFacials, getReviews } from '../data/content';
+import { site } from '../data/site';
+
+const facials = await getFacials();
+const reviews = await getReviews();
+const priceFrom = Math.min(...facials.map((f) => f.data.price));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: site.name,
+  description: site.description,
+  founder: { '@type': 'Person', name: site.founder },
+  areaServed: site.location,
+  address: { '@type': 'PostalAddress', addressLocality: 'London', addressRegion: 'Elephant & Castle', addressCountry: 'GB' },
+  priceRange: `From £${priceFrom}`,
+  sameAs: [site.instagram],
+  ...(Astro.site && { url: Astro.site.href }),
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: reviews.length },
+};
+---
+<Base preloader tone="plum" schema={schema}>
+  <Hero priceFrom={priceFrom} />
+  <Intro priceFrom={priceFrom} />
+  <FacialList facials={facials} />
+  <Results facials={facials} />
+  <Quiz facials={facials} />
+  <Reviews reviews={reviews} more />
+  <CtaBand />
+</Base>

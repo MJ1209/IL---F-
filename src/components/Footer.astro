@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import { site, nav } from '../data/site';
+import logoCream from '../assets/brand/logo-cream.png';
+const year = new Date().getFullYear();
+---
+<footer class="footer" data-tone-section="plum">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Image class="footer__logo" src={logoCream} alt={site.name} width={240} />
+        <p class="muted">{site.tagline} {site.meaning}.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          {nav.map((l) => <li><a class="link" href={l.href}>{l.label}</a></li>)}
+          <li><a class="link" href="/reviews/">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <ul>
+          <li><span class="muted">{site.location}</span></li>
+          <li><a class="link" href="/book/">Request an appointment</a></li>
+          <li><a class="link" href={site.bookingUrl} rel="noopener">Book online</a></li>
+          <li><a class="link" href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <ul>
+          <li><a class="link" href={site.instagram} rel="noopener">Instagram</a></li>
+          <li><a class="link" href="/privacy/">Privacy</a></li>
+          <li><a class="link" href={site.termsUrl} rel="noopener">Booking terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true">{site.name}</div>
+    <div class="footer__base"><span>© {year} {site.name}</span><span>{site.location}</span></div>
+  </div>
+</footer>

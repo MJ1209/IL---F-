@@ -1,0 +1,55 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Pic from './Pic.astro';
+import Button from './Button.astro';
+import { formatPrice } from '../data/site';
+
+interface Props {
+  facials: CollectionEntry<'facials'>[];
+  title?: string;
+  accent?: string;
+  tone?: string;
+  /** Which facial starts open. */
+  open?: string;
+}
+const { facials, title = 'Four facials,', accent = 'one standard of care.', tone = 'cream', open = facials[0]?.id } = Astro.props;
+const items = await Promise.all(facials.map(async (f) => ({ f, Content: (await render(f)).Content })));
+---
+<section class="sec tx-sec" id="facials" data-tone-section={tone}>
+  <div class="wrap">
+    <div class="tx__head">
+      <h2 class="h2" data-split>{title} <span class="ac">{accent}</span></h2>
+    </div>
+    <div class="tx__list" data-tx>
+      {items.map(({ f, Content }, i) => (
+        <div class:list={['tx clr', { open: f.id === open }]} data-id={f.id} style={`--d:${(i * 0.07).toFixed(2)}s`}>
+          <h3 class="sr">{f.data.name}</h3>
+          <button class="tx__btn" type="button" aria-expanded={f.id === open ? 'true' : 'false'} aria-controls={`tx-${f.id}`}>
+            <span class="tx__n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="tx__name">{f.data.name}</span>
+            <span class="tx__for">{f.data.for}</span>
+            <span class="tx__price">{formatPrice(f.data.price)}</span>
+            <span class="tx__plus" aria-hidden="true"></span>
+          </button>
+          <div class="tx__panel" id={`tx-${f.id}`}>
+            <div>
+              <div class="tx__body">
+                <div class="frame tx__thumb">
+                  <Pic src={f.data.image} alt={f.data.imageAlt} sizes="(max-width: 880px) 80vw, 20rem" widths={[480, 800]} position={f.data.imagePosition} />
+                </div>
+                <div class="tx__copy"><Content /></div>
+                <div class="tx__act">
+                  <Button href={`/book/?facial=${f.id}`} data-facial={f.id}>Request {f.data.name}</Button>
+                  <a class="link" href={`/facials/${f.id}/`}>Full details</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="peek" data-peek aria-hidden="true">
+    {facials.map((f) => <img data-id={f.id} src={f.data.image.src} alt="" width={f.data.image.width} height={f.data.image.height} loading="lazy" decoding="async" />)}
+  </div>
+</section>

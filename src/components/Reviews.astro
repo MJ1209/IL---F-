@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Arrow from './Arrow.astro';
+import { formatDate } from '../data/site';
+
+interface Props {
+  reviews: CollectionEntry<'reviews'>[];
+  /** Link to the full reviews page underneath the score. */
+  more?: boolean;
+  tone?: string;
+}
+const { reviews, more = false, tone = 'rose' } = Astro.props;
+const data = reviews.map((r) => ({ n: r.data.name, d: formatDate(r.data.date), t: r.data.text }));
+const pad = (n: number) => String(n).padStart(2, '0');
+const first = data[0];
+---
+{first && (
+  <section class="sec" id="reviews" data-tone-section={tone}>
+    <div class="wrap rv" data-reviews data-reviews-data={JSON.stringify(data)}>
+      <div class="rv__side">
+        <h2 class="h2" data-split>Kind words, <span class="ac">in their own words.</span></h2>
+        <div class="rv__score clr"><b>5.0</b><span class="muted">from {data.length} {data.length === 1 ? "review" : "reviews"}</span></div>
+        {more && <p class="clr"><a class="link" href="/reviews/">Read every review</a></p>}
+      </div>
+      <div>
+        <div class="rv__stage" data-stage aria-live="polite">
+          <p class="rv__text" data-text>{first.t}</p>
+          <p class="rv__who"><b data-name>{first.n}</b> <span class="muted" data-date>{first.d}</span></p>
+        </div>
+        {data.length > 1 && (
+          <div class="rv__ctl">
+            <button class="arrow" type="button" data-prev aria-label="Previous review"><Arrow dir="left" /></button>
+            <span class="rv__count" data-count>01 / {pad(data.length)}</span>
+            <button class="arrow" type="button" data-next aria-label="Next review"><Arrow dir="right" /></button>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}

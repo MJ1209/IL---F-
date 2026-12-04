@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Visit from '../components/Visit.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+---
+<Base title="Your first visit" description={`What to expect at your first facial at ${site.name}: a conversation first, every step explained, and aftercare to take home.`} tone="cream">
+  <div class="visit-page"><Visit headingTag="h1" /></div>
+  <section class="sec" data-tone-section="sand">
+    <div class="wrap prose">
+      <h2 class="h2" data-split>Before <span class="ac">you come.</span></h2>
+      <p class="clr">Tell Princess about any allergies, sensitivities or skin treatments you have had recently when you request your appointment, so the facial can be planned around you.</p>
+      <p class="clr">Not sure which facial to choose? Ask for advice first, or <a href="/skin-persona/">find your skin persona</a>. Nothing is booked until Princess replies to confirm a time.</p>
+      <p class="clr">Booking terms are on the <a href={site.termsUrl} rel="noopener">online booking site</a>.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

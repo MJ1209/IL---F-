@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+import { site } from '../data/site';
+
+interface Props {
+  facials: CollectionEntry<'facials'>[];
+  headingTag?: 'h1' | 'h2';
+  /** Facial picked when nobody has chosen one yet. */
+  selected?: string;
+}
+const { facials, headingTag: H = 'h2', selected = 'glow' } = Astro.props;
+const options = [
+  ...facials.map((f) => ({ v: f.id, t: `a ${f.data.name}`, concern: f.data.concern })),
+  { v: 'advice', t: 'a facial, but I would like advice first', concern: 'something I would like advice on' },
+];
+const concerns = [...new Set(options.map((o) => o.concern))];
+const start = options.find((o) => o.v === selected) ?? options[0];
+const times = ['weekday mornings', 'weekday evenings', 'weekends', 'whenever suits Princess'];
+const endpoint = import.meta.env.PUBLIC_BOOKING_ENDPOINT ?? '';
+---
+<section class="sec req" id="book" data-tone-section="plum">
+  <div class="wrap">
+    <div class="req__in" data-req data-req-data={JSON.stringify({ facials: options })} data-endpoint={endpoint}>
+      <div class="req__head">
+        <H class="h2" data-split>Request your <span class="ac">appointment.</span></H>
+        <p class="lede clr">Fill in the sentence. Princess replies personally to confirm a time. Nothing is booked until she does.</p>
+      </div>
+      <form class="req__form clr" novalidate data-form>
+        <p class="sentence">
+          <span class="lead">Hello Princess, I would like to book</span><span class="fit sel" data-v={start.t}><select name="facial" aria-label="Which facial">
+            {options.map((o) => <option value={o.v} selected={o.v === start.v}>{o.t}</option>)}
+          </select></span><span class="pt">&nbsp;</span><span class="lead">for</span><span class="fit sel" data-v={start.concern}><select name="concern" aria-label="What is your skin doing">
+            {concerns.map((c) => <option value={c} selected={c === start.concern}>{c}</option>)}
+          </select></span><span class="pt">.</span><span class="lead">I am usually free</span><span class="fit sel" data-v="weekday evenings"><select name="time" aria-label="When suits you">
+            {times.map((t) => <option value={t} selected={t === 'weekday evenings'}>{t}</option>)}
+          </select></span><span class="pt">.</span><span class="lead">My name is</span><span class="fit" data-v="your name"><input name="name" type="text" autocomplete="name" placeholder="your name" aria-label="Your name" required /></span><span class="lead">and the best way to reach me is</span><span class="fit" data-v="phone or email"><input name="contact" type="text" autocomplete="email" placeholder="phone or email" aria-label="Phone number or email" required /></span><span class="pt">.</span>
+        </p>
+        <div class="req__extra">
+          <label for="req-note">Anything Princess should know? (optional)</label>
+          <textarea id="req-note" name="note" rows="3" placeholder="Allergies, sensitivities, a special occasion, or anything else you would like her to know."></textarea>
+        </div>
+        <div class="req__act">
+          <Button type="submit" size="lg" magnet>Send request</Button>
+          <a class="link" href={site.bookingUrl} rel="noopener">Prefer to book online?</a>
+        </div>
+        <p class="req__privacy">Your details are only used to reply to this request. See the <a href="/privacy/">privacy notice</a>.</p>
+        <p class="req__err" role="alert" data-err></p>
+      </form>
+      <div class="req__done" data-done aria-live="polite">
+        <p class="h2" data-thanks>Thank you.</p>
+        <p class="lede" data-summary></p>
+        <p class="req__note" data-demo hidden>Preview only: nothing has been sent from this demo.</p>
+        <button class="link" type="button" data-again>Change my request</button>
+      </div>
+    </div>
+  </div>
+</section>

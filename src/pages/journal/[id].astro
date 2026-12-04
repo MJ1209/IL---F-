@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getFacials, getNotes } from '../../data/content';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((note) => ({ params: { id: note.id }, props: { note, notes } }));
+}
+
+const { note, notes } = Astro.props;
+const { Content } = await render(note);
+const facials = (await getFacials()).filter((f) => note.data.related.includes(f.id));
+const more = notes.filter((n) => n.id !== note.id);
+---
+<Base title={note.data.title} description={note.data.summary} tone="sand" image={note.data.image}>
+  <PageHeader
+    title={note.data.title}
+    tone="sand"
+    image={note.data.image}
+    imageAlt={note.data.imageAlt}
+    imagePosition={note.data.imagePosition}
+    crumbs={[{ href: '/journal/', label: 'Skin notes' }]}
+  />
+  <section class="sec sec--tight" data-tone-section="sand">
+    <div class="wrap article__grid">
+      <article class="prose prose--lead clr"><Content /></article>
+      <aside class="aside clr" style="--d:0.1s">
+        {facials.length > 0 && (
+          <>
+            <h2>Related facial</h2>
+            {facials.map((f) => <a class="link" href={`/facials/${f.id}/`}>{f.data.name}</a>)}
+          </>
+        )}
+        <h2>More skin notes</h2>
+        {more.map((n) => <a class="link" href={`/journal/${n.id}/`}>{n.data.title}</a>)}
+      </aside>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

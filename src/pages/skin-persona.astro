@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Quiz from '../components/Quiz.astro';
+import FacialCards from '../components/FacialCards.astro';
+import { getFacials } from '../data/content';
+
+const facials = await getFacials();
+---
+<Base title="Find your skin persona" description="Four quick questions to point you to the right facial. A starting point, not a diagnosis: Princess confirms everything at your consultation." tone="plum">
+  <Quiz facials={facials} headingTag="h1" />
+  <section class="sec" data-tone-section="cream">
+    <div class="wrap">
+      <div class="cards__head">
+        <h2 class="h2" data-split>Or browse <span class="ac">the facials.</span></h2>
+        <a class="link clr" href="/facials/">Compare all facials</a>
+      </div>
+      <FacialCards facials={facials} />
+    </div>
+  </section>
+</Base>
